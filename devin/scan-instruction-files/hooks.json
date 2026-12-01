@@ -4,7 +4,7 @@
       "hooks": [
         {
           "type": "command",
-          "command": "git -c 'alias.chock-sh=!set -f; IFS=; test -f $1 || { echo chock: the plugin launcher is missing, so this call cannot be checked. Refusing. >&2; exit 2; }; sh' chock-sh \"$DEVIN_PLUGIN_ROOT/scripts/launch.sh\" \"$DEVIN_PLUGIN_ROOT/scripts/devin.py\" --multi \"$DEVIN_PLUGIN_ROOT/scripts/chock_index/Stop-185f9750.json\" --index-sha256 d6865e7afc2b622953fa1adb416d90a641970b4addefe095b8cdaaf0aca9dd3d --root \"$DEVIN_PLUGIN_ROOT\"",
+          "command": "git -c 'alias.chock-sh=!set -f; IFS=; test -f $1 || { echo chock: the plugin launcher is missing, so this call cannot be checked. Refusing. >&2; exit 2; }; sh' chock-sh \"$DEVIN_PLUGIN_ROOT/scripts/launch.sh\" \"$DEVIN_PLUGIN_ROOT/scripts/devin.py\" --multi \"$DEVIN_PLUGIN_ROOT/scripts/chock_index/Stop-185f9750.json\" --index-sha256 4ee91769c6f4e2cbda11a4b7ee2fa131cca89812480629a21bc35c06139516b4 --root \"$DEVIN_PLUGIN_ROOT\"",
           "timeout": 45
         }
       ]

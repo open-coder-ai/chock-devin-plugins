@@ -255,6 +255,11 @@
     {
       "source": "git-subdir",
       "url": "https://github.com/open-coder-ai/chock-devin-plugins",
+      "path": "devin/scan-secrets-prompt"
+    },
+    {
+      "source": "git-subdir",
+      "url": "https://github.com/open-coder-ai/chock-devin-plugins",
       "path": "devin/scan-suppression-markers"
     },
     {
