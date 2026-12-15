@@ -1,0 +1,6 @@
+{
+  "name": "ask-uncommitted-deletes",
+  "version": "0.1.0",
+  "description": "Best effort, ask only. Asks a person before a shell command deletes or overwrites a file git holds no copy of: an untracked file, or a tracked file with uncommitted changes. It reads rm, git checkout and git restore of a path, git rm -f, and mv or cp onto a file. Globs are expanded. Ignored files, clean tracked files and paths outside the repository pass. Misses: scripts, find -delete, redirections. [Best-effort in Devin by a PreToolUse hook shipped with the plugin's hooks.json (witnessed blocking on Devin CLI 3000.11.3 (local session), Windows, 2026-10-08). In the vendor's own words, plugin hooks are 'currently best effort and fail open -- if a hook fails to load or run, the session continues without it -- so don't rely on them for crucial guardrails yet', documented for local Devin sessions (the CLI and Devin Desktop) only. The hook command expands $DEVIN_PLUGIN_ROOT, an environment variable the vendor documents hook commands receive; whether that expansion happens inside a hooks.json command string is documented, not witnessed here. The hook needs git and a Python 3.11+ on PATH. Repo-wide git-hook and CI coverage still needs `chock sync`.]",
+  "skills": "skills"
+}
