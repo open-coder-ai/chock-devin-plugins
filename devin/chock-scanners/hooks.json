@@ -1,0 +1,44 @@
+{
+  "Stop": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "git -c 'alias.chock-sh=!set -f; IFS=; test -f $1 || { echo chock: the plugin launcher is missing, so this call cannot be checked. Refusing. >&2; exit 2; }; sh' chock-sh \"$DEVIN_PLUGIN_ROOT/scripts/launch.sh\" \"$DEVIN_PLUGIN_ROOT/scripts/chock_bundle.py\" --bundle chock-scanners --members \"$DEVIN_PLUGIN_ROOT/scripts/devin.py\" --multi \"$DEVIN_PLUGIN_ROOT/scripts/chock_index/Stop-185f9750.json\" --index-sha256 f3d77b49457754182228f38d36fab29137d685dd16cbd2716e774fbabc7cef74 --root \"$DEVIN_PLUGIN_ROOT\"",
+          "timeout": 45
+        }
+      ]
+    },
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "git -c 'alias.chock-sh=!set -f; IFS=; test -f $1 || { echo chock: the plugin launcher is missing, so this call cannot be checked. Refusing. >&2; exit 2; }; sh' chock-sh \"$DEVIN_PLUGIN_ROOT/scripts/launch.sh\" \"$DEVIN_PLUGIN_ROOT/scripts/chock_bundle.py\" --verify \"$DEVIN_PLUGIN_ROOT/scripts/devin.py\" --gate \"$DEVIN_PLUGIN_ROOT/scripts/chock-guardrails-protect/gate.json\" --stop",
+          "timeout": 45
+        }
+      ]
+    }
+  ],
+  "PreToolUse": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "git -c 'alias.chock-sh=!set -f; IFS=; test -f $1 || { echo chock: the plugin launcher is missing, so this call cannot be checked. Refusing. >&2; exit 2; }; sh' chock-sh \"$DEVIN_PLUGIN_ROOT/scripts/launch.sh\" \"$DEVIN_PLUGIN_ROOT/scripts/chock_bundle.py\" --bundle chock-scanners --members \"$DEVIN_PLUGIN_ROOT/scripts/devin.py\" --multi \"$DEVIN_PLUGIN_ROOT/scripts/chock_index/PreToolUse-185f9750.json\" --index-sha256 db8852c828500f1d9cd0655055817773d7a5f9bf36ecc0015c69f442eb26eea0 --root \"$DEVIN_PLUGIN_ROOT\" --stop-check",
+          "timeout": 45
+        }
+      ]
+    }
+  ],
+  "SessionStart": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "git -c 'alias.chock-sh=!set -f; IFS=; test -f $1 || { echo chock: the plugin launcher is missing, so this call cannot be checked. Refusing. >&2; exit 2; }; sh' chock-sh \"$DEVIN_PLUGIN_ROOT/scripts/launch.sh\" \"$DEVIN_PLUGIN_ROOT/scripts/chock_bundle.py\" --session-start \"$DEVIN_PLUGIN_ROOT/scripts/devin.py\"",
+          "timeout": 45
+        }
+      ]
+    }
+  ]
+}

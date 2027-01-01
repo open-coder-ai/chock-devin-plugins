@@ -1,0 +1,64 @@
+{
+  "bundle": "chock-scanners",
+  "default": "off",
+  "plugin_folders": [
+    "~/.agents/plugins",
+    "~/.chock/marketplace/antigravity",
+    "~/.chock/marketplace/claude-code/claude",
+    "~/.chock/marketplace/codex/codex",
+    "~/.chock/marketplace/copilot/claude",
+    "~/.chock/marketplace/devin",
+    "~/.chock/marketplace/factory-droid/chock-local/droid",
+    "~/.chock/marketplace/grok",
+    "~/.chock/marketplace/kimi-code",
+    "~/.chock/marketplace/openhands",
+    "~/.cursor/plugins/local"
+  ],
+  "members": [
+    {
+      "id": "java-security",
+      "label": "draft; blocks: best-effort, and a hook error lets the action through: blocks at turn end only. It does not check a file write when it happens",
+      "recommended": false
+    },
+    {
+      "id": "agentic-code-security",
+      "label": "draft; blocks: best-effort, and a hook error lets the action through: blocks at turn end only. It does not check a file write when it happens",
+      "recommended": false
+    },
+    {
+      "id": "dockerfile-compose-security",
+      "label": "production; blocks: best-effort, and a hook error lets the action through: blocks at turn end only. It does not check a file write when it happens",
+      "recommended": false
+    },
+    {
+      "id": "iam-policy-scan",
+      "label": "production; blocks: best-effort, and a hook error lets the action through: blocks at turn end only. It does not check a file write when it happens",
+      "recommended": false
+    },
+    {
+      "id": "block-wildcard-iam",
+      "label": "draft; blocks: best-effort, and a hook error lets the action through: blocks at turn end only. It does not check a file write when it happens",
+      "recommended": false
+    },
+    {
+      "id": "ci-github-actions-security",
+      "label": "draft; blocks: best-effort, and a hook error lets the action through: blocks at turn end only. It does not check a file write when it happens",
+      "recommended": false
+    },
+    {
+      "id": "hardening-flags",
+      "label": "draft; blocks: best-effort, and a hook error lets the action through: blocks at turn end only. It does not check a file write when it happens",
+      "recommended": false
+    },
+    {
+      "id": "block-unsafe-code-execution",
+      "label": "draft; blocks: best-effort, and a hook error lets the action through: blocks at turn end only. It does not check a file write when it happens",
+      "recommended": false
+    },
+    {
+      "id": "no-a11y-regression",
+      "label": "draft; blocks: best-effort, and a hook error lets the action through: blocks at turn end only. It does not check a file write when it happens",
+      "recommended": false
+    }
+  ]
+}

@@ -5,6 +5,21 @@
     {
       "source": "git-subdir",
       "url": "https://github.com/open-coder-ai/chock-devin-plugins",
+      "path": "devin/chock"
+    },
+    {
+      "source": "git-subdir",
+      "url": "https://github.com/open-coder-ai/chock-devin-plugins",
+      "path": "devin/chock-guidance"
+    },
+    {
+      "source": "git-subdir",
+      "url": "https://github.com/open-coder-ai/chock-devin-plugins",
+      "path": "devin/chock-scanners"
+    },
+    {
+      "source": "git-subdir",
+      "url": "https://github.com/open-coder-ai/chock-devin-plugins",
       "path": "devin/agent-devenv-autoexec"
     },
     {
