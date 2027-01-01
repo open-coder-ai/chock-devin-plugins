@@ -24,9 +24,9 @@ You want it to move fast without being the reason a stray `helm uninstall` actua
 Telling it to be careful in a prompt is not a guarantee; a plugin that can refuse the command
 is closer to one. Devin's own documentation is explicit that plugin hooks are **"currently
 best effort and fail open — if a hook fails to load or run, the session continues without it
-— so don't rely on them for crucial guardrails yet."** No `devin plugins install` run against
-these packages has been recorded yet; the claims on this page come from Devin's published
-documentation (docs.devin.ai, read 2026-09-21), not from a witnessed install.
+— so don't rely on them for crucial guardrails yet."** No install of these published packages
+has been recorded yet. A locally built `chock` plugin was seen to refuse a command in Devin CLI
+(Windows, 2026-12-30); the rest comes from Devin's documentation (docs.devin.ai).
 
 **Local sessions only.** Plugin hooks are registered in Devin CLI and Devin Desktop sessions.
 They are not registered in Devin's cloud sessions — a guard installed from here has no effect
@@ -34,27 +34,57 @@ there. A hook's exit code decides the outcome: `2` blocks the tool call, `0` let
 and any other exit is logged but does not block. The shipped hook is wired as `PreToolUse` in
 each plugin's `hooks.json`; when it denies, it prints a JSON decision on stdout,
 `{"decision": "block", "reason": "..."}`, and exits 0, and it exits 2 only when the hook cannot run or
-itself faults. Whether Devin honours that JSON decision has not been witnessed, because no
-install has been recorded (see above).
+itself faults.
 
 ## Two ways to get these plugins
 
-**This repository: no chock on the machine.** Each policy is its own plugin, republished with
-every chock release. You need Python 3.11+, git and a bash (Git for Windows includes one).
+**This repository: no chock on the machine.** chock calls one rule for a coding agent a
+*policy*. A policy that can refuse an action, or ask you first, is a *guard*. The plugins here
+are republished with every chock release. You need Python 3.11+, git and a bash (Git for
+Windows includes one).
+
+### Start with a combined plugin
+
+| plugin | what you get |
+| :--- | :--- |
+| `chock` | 36 policies in one plugin. Every one is off at first. The first session offers the recommended set of 9 guards. Each session start says what is on. |
+| `chock-guidance` | Advice as text: working habits, OWASP agentic risks, EU AI Act. It blocks nothing. |
+| `chock-scanners` | 9 scanners that check the files your agent wrote, at the end of its turn. Every one is off until you turn it on. |
+
+Install what you want:
 
 ```
-devin plugins install open-coder-ai/chock-devin-plugins
+devin plugins install open-coder-ai/chock-devin-plugins#devin/chock
+devin plugins install open-coder-ai/chock-devin-plugins#devin/chock-guidance
+devin plugins install open-coder-ai/chock-devin-plugins#devin/chock-scanners
 ```
 
-That installs the root meta-plugin, which offers every policy below as an optional plugin.
-To install a single policy instead:
+Start a new session. To turn the guards on, tell the agent `turn on the chock recommended set`.
+Then start a new session again. For a scanner, name it, for example `turn on java-security`.
+
+To see that a guard works, ask the agent, in an empty test repository, to run exactly
+`git commit --no-verify --allow-empty -m test`. With the recommended set on, it is refused and
+the refusal names `block-no-verify`. We saw this, and the session-start message, in Devin CLI on
+Windows with a locally built `chock` plugin, not installed from this repository.
+
+Your choice is kept in `~/.chock/guardrails.json`, or in `.chock/guardrails.json` in a project.
+To turn a guard off, remove its line from the file yourself. It counts from the next session
+(in a project, once you commit it).
+
+### Or install single policies
+
+Each policy is also its own plugin, and it is on as soon as you install it:
 
 ```
 devin plugins install open-coder-ai/chock-devin-plugins#devin/<policy-id>
 ```
 
-Devin has no marketplace index file of its own, so this repository publishes as a plain git
-subdirectory layout rather than a marketplace manifest — the URL above is the whole address.
+Use the combined plugin or single policies, never both for the same policy.
+
+The repository's root is a plugin too (`chock-devin`). It lists the others as
+`optionalPlugins`. By Devin's docs that list is an allow-list and installs none of them.
+
+### Or build your own plugin
 
 **The builder: one plugin, needs chock.** Pick the policies you want at
 **https://chock.sh/coding/builder/**. `chock install` generates one plugin on your machine
@@ -68,14 +98,19 @@ chock install --selection <code> --client devin --apply
 **Use one route for a given policy, never both.** Every copy of a plugin runs its own hook, so
 a policy installed from both places runs twice. To switch a policy from one route to the other,
 remove it from the first route before installing it from the second. List what you have with
-`devin plugins list`, then remove the root meta-plugin and any single policy:
+`devin plugins list`, then remove each plugin by its name:
 
 ```
-devin plugins remove chock-devin
-devin plugins remove <policy-id>
+devin plugins remove <plugin-name>
 ```
 
 This repository is not a marketplace, so there is no marketplace to remove.
+
+> **Is it a stranger's code?** Take care before you use this plugin on it. Code you don't know can hold text and files made to trick tools and AI agents, not only people. Chock's own checks read commands and files and are built not to run them, but they stop many dangerous actions, not all of them. A policy from somebody else can bring its own scripts, which run with your rights: read it before you add it.
+>
+> - Know where the code comes from and what it is, before you start.
+> - Open it in a throwaway place, such as a container or a cloud session, not beside your own files and keys.
+> - Keep this plugin up to date.
 
 ### Builder links, one policy at a time
 
@@ -143,7 +178,7 @@ closed automatically — open them against the catalog instead.
   `chock check` and `chock check --only evals` before packaging anything — a policy whose
   evals fail cannot reach this repository. The tests live in the catalog because the policy
   source does; this repository is compiled output.
-- This README is the exception: the one hand-written file here, outside the guarantee.
+- This README and the files under `.github/` are hand-written, outside the guarantee.
 
 ### Verify it yourself
 
@@ -175,7 +210,7 @@ SHA. The tag names the release; the SHA is what holds the reviewed bytes still.
 | Fix or add a policy | [chock-catalog](https://github.com/open-coder-ai/chock-catalog/blob/main/CONTRIBUTING.md) — it reaches every client from there, including this one |
 | Report that a guard did or did not block on your Devin version | an issue on [chock](https://github.com/open-coder-ai/chock/issues/new/choose), which is where a witnessed block or fail-open on a real Devin install gets recorded; no such run exists for these packages yet, so yours would be the first |
 | Report a bug in how packages are generated | [chock](https://github.com/open-coder-ai/chock/issues/new/choose), where the emitter lives |
-| Fix this README | here — it is the one hand-written file in the repository |
+| Fix this README | here — it is hand-written, not generated |
 
 ## Part of open-coder-ai
 
@@ -183,8 +218,7 @@ SHA. The tag names the release; the SHA is what holds the reviewed bytes still.
 |---|---|
 | [agentseam](https://github.com/open-coder-ai/agentseam) | the primitives — one handler API and a verified capability matrix across 16 agents |
 | [chock](https://github.com/open-coder-ai/chock) | the compiler — one policy into git hooks, CI gates and native pre-tool hooks |
-| [chock-catalog](https://github.com/open-coder-ai/chock-catalog) | the policies — 39, each labelled enforced or advisory, with replayed evals |
-| [context-report](https://github.com/open-coder-ai/context-report) | the evidence — a signed report of whether an agent artifact actually works |
+| [chock-catalog](https://github.com/open-coder-ai/chock-catalog) | the policies — each labelled enforced or advisory, with replayed evals |
 | [chock-threat-intel](https://github.com/open-coder-ai/chock-threat-intel) | the threat ledger the catalog's policies answer to |
 | chock-{claude,cursor,copilot,codex,devin}-plugins | the catalog, packaged for each agent's plugin format (generated) |
 | chock-quickstart · chock-example | template repos: what `chock init` leaves behind, and a full adoption |
