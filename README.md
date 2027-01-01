@@ -25,8 +25,9 @@ Telling it to be careful in a prompt is not a guarantee; a plugin that can refus
 is closer to one. Devin's own documentation is explicit that plugin hooks are **"currently
 best effort and fail open — if a hook fails to load or run, the session continues without it
 — so don't rely on them for crucial guardrails yet."** No install of these published packages
-has been recorded yet. A locally built `chock` plugin was seen to refuse a command in Devin CLI
-(Windows, 2026-12-30); the rest comes from Devin's documentation (docs.devin.ai).
+has been recorded yet. A locally built `chock` plugin was seen to show its session-start message
+and to refuse a command in Devin CLI (Windows, 2026-12-30); the rest comes from Devin's
+documentation (docs.devin.ai).
 
 **Local sessions only.** Plugin hooks are registered in Devin CLI and Devin Desktop sessions.
 They are not registered in Devin's cloud sessions — a guard installed from here has no effect
@@ -60,16 +61,16 @@ devin plugins install open-coder-ai/chock-devin-plugins#devin/chock-scanners
 ```
 
 Start a new session. To turn the guards on, tell the agent `turn on the chock recommended set`.
-Then start a new session again. For a scanner, name it, for example `turn on java-security`.
+They count at once. For a scanner, name it, for example `turn on java-security`.
 
 To see that a guard works, ask the agent, in an empty test repository, to run exactly
 `git commit --no-verify --allow-empty -m test`. With the recommended set on, it is refused and
-the refusal names `block-no-verify`. We saw this, and the session-start message, in Devin CLI on
-Windows with a locally built `chock` plugin, not installed from this repository.
+the refusal names `block-no-verify`.
 
 Your choice is kept in `~/.chock/guardrails.json`, or in `.chock/guardrails.json` in a project.
-To turn a guard off, remove its line from the file yourself. It counts from the next session
-(in a project, once you commit it).
+To turn a guard off, change its `on` to `off` in that file yourself. If the other file (yours
+or the project's) says `on`, it stays on, so change it there too. It counts from the next
+session (in a project, once you commit it).
 
 ### Or install single policies
 
@@ -78,8 +79,6 @@ Each policy is also its own plugin, and it is on as soon as you install it:
 ```
 devin plugins install open-coder-ai/chock-devin-plugins#devin/<policy-id>
 ```
-
-Use the combined plugin or single policies, never both for the same policy.
 
 The repository's root is a plugin too (`chock-devin`). It lists the others as
 `optionalPlugins`. By Devin's docs that list is an allow-list and installs none of them.
@@ -95,13 +94,21 @@ pip install chock
 chock install --selection <code> --client devin --apply
 ```
 
-**Use one route for a given policy, never both.** Every copy of a plugin runs its own hook, so
-a policy installed from both places runs twice. To switch a policy from one route to the other,
-remove it from the first route before installing it from the second. List what you have with
-`devin plugins list`, then remove each plugin by its name:
+**Use one route for a given policy, never both:** a combined plugin, a single policy, or the
+builder's plugin. Every copy of a plugin runs its own hook, so a policy installed twice runs
+twice. Remove the one before you install the other. List what you have with `devin plugins list`.
+
+From this repository to the builder, remove each plugin by its name:
 
 ```
 devin plugins remove <plugin-name>
+```
+
+From the builder back to this repository, then delete the build folder that `chock install`
+named:
+
+```
+devin plugins remove chock-guardrails --local
 ```
 
 This repository is not a marketplace, so there is no marketplace to remove.
@@ -208,7 +215,7 @@ SHA. The tag names the release; the SHA is what holds the reviewed bytes still.
 | You want to | Go to |
 | :--- | :--- |
 | Fix or add a policy | [chock-catalog](https://github.com/open-coder-ai/chock-catalog/blob/main/CONTRIBUTING.md) — it reaches every client from there, including this one |
-| Report that a guard did or did not block on your Devin version | an issue on [chock](https://github.com/open-coder-ai/chock/issues/new/choose), which is where a witnessed block or fail-open on a real Devin install gets recorded; no such run exists for these packages yet, so yours would be the first |
+| Report that a guard did or did not block on your Devin version | an issue on [chock](https://github.com/open-coder-ai/chock/issues/new/choose), which is where a witnessed block or fail-open on a real Devin install gets recorded |
 | Report a bug in how packages are generated | [chock](https://github.com/open-coder-ai/chock/issues/new/choose), where the emitter lives |
 | Fix this README | here — it is hand-written, not generated |
 
